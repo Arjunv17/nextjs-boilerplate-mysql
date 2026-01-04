@@ -1,0 +1,45 @@
+{
+  "name": "arjunvlogs",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "migrate:master": "npx sequelize-cli db:migrate --config src/databases/config/config.js --migrations-path src/databases/master/migrations",
+    "migrate:undo:master": "npx sequelize-cli db:migrate:undo --config src/databases/config/config.js --migrations-path src/databases/master/migrations",
+    "seed:master": "npx sequelize-cli db:seed:all --config src/databases/config/config.js --seeders-path src/databases/master/seeders",
+    "migrate:tenants": "node --loader ts-node/esm src/scripts/migrate-all-tenants.ts",
+    "postinstall": "npx tailwindcss init -p"
+  },
+  "dependencies": {
+    "axios": "^1.13.2",
+    "bcrypt": "^5.1.1",
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^17.2.3",
+    "lucide-react": "^0.562.0",
+    "mysql2": "^3.16.0",
+    "next": "16.1.1",
+    "next-auth": "^4.24.13",
+    "pg-hstore": "^2.3.4",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "recharts": "^2.15.1",
+    "sequelize": "^6.37.7",
+    "slugify": "^1.6.6"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.27",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "autoprefixer": "^10.4.23",
+    "eslint": "^9",
+    "eslint-config-next": "16.1.1",
+    "postcss": "^8.5.6",
+    "sequelize-cli": "^6.6.3",
+    "tailwindcss": "^3.4.17",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}
